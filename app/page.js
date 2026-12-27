@@ -52,11 +52,11 @@ const CLIENT_CONFIG = {
   logoInitials: "SM",
   // TODO: yahan client ka asli Google write-review link / Place ID replace kar sakte hain
   googleReviewUrl:
-    "https://search.google.com/local/writereview?placeid=REPLACE_WITH_CLIENT_PLACE_ID",
+    "https://search.google.com/local/writereview?placeid=ChIJU--Lp-d3dDkRpGADlgGDseM",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=STYLIN+MAKEOVERS+Maruti+Estate+Badla+Ki+Sarai+Shahganj+Agra+Uttar+Pradesh+282010",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/stylin_makeovers?cnvx=bTV6dTZ1ZXhlYXZ0",
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
