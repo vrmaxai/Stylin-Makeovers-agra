@@ -3,11 +3,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
 /* =====================================================================
-   GALLERY (safe mode — ON by default)
+   GALLERY (safe mode — abhi OFF hai; future me ON karne ke liye SHOW_GALLERY = true karein)
    Photos ko /public/ folder me rakho: photo1.webp ... photo16.webp
    - Jo photos milengi wahi gallery me dikhengi
    - Ek bhi photo nahi hui to 5 "Insert your photo here" demo slides dikhengi
    ===================================================================== */
+const SHOW_GALLERY = false; // Future me gallery ON karne ke liye ise true kar dein
 const GALLERY_MAX = 16;
 const GALLERY_FOLDER = ""; // Empty means root of public folder
 const GALLERY_EXT = "webp";
@@ -52,11 +53,11 @@ const CLIENT_CONFIG = {
   logoInitials: "SM",
   // TODO: yahan client ka asli Google write-review link / Place ID replace kar sakte hain
   googleReviewUrl:
-    "https://search.google.com/local/writereview?placeid=ChIJU--Lp-d3dDkRpGADlgGDseM",
+    "https://search.google.com/local/writereview?placeid=REPLACE_WITH_CLIENT_PLACE_ID",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=STYLIN+MAKEOVERS+Maruti+Estate+Badla+Ki+Sarai+Shahganj+Agra+Uttar+Pradesh+282010",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
-  instagramUrl: "https://www.instagram.com/stylin_makeovers?cnvx=bTV6dTZ1ZXhlYXZ0",
+  instagramUrl: "",
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
@@ -368,7 +369,7 @@ export default function StylinMakeoversAgraPage() {
 
   // Check which gallery photos actually exist in /public
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || !SHOW_GALLERY) return;
 
     let cancelled = false;
 
@@ -385,7 +386,7 @@ export default function StylinMakeoversAgraPage() {
 
   // Gallery automatic sliding - every 3 seconds
   useEffect(() => {
-    if (!mounted || slideCount < 2) return;
+    if (!mounted || !SHOW_GALLERY || slideCount < 2) return;
 
     const galleryTimer = window.setInterval(() => {
       setGalleryIndex((current) => (current + 1) % slideCount);
@@ -1298,156 +1299,158 @@ END:VCARD`;
         </div>
 
         {/* =========================================
-            PHOTO GALLERY
+            PHOTO GALLERY (Toggle via SHOW_GALLERY at top)
             ========================================= */}
-        <section
-          className="cafe-gallery-section"
-          aria-label="Stylin Makeovers bridal and beauty parlour gallery"
-        >
-          <div className="gallery-heading">
-            <span className="gallery-eyebrow">
-              STYLIN MAKEOVERS • SHAHGANJ, AGRA
-            </span>
-
-            <h2 className="gallery-title">Explore Makeovers &amp; Beauty</h2>
-
-            <p className="gallery-subtitle">
-              Bridal makeup, haircuts, balayage, facials, waxing, acrylic nails &amp; spa
-            </p>
-          </div>
-
-          <div
-            className="gallery-slider"
-            onTouchStart={handleGalleryTouchStart}
-            onTouchEnd={handleGalleryTouchEnd}
-            onTouchCancel={() => {
-              galleryTouchStartXRef.current = 0;
-            }}
+        {SHOW_GALLERY && (
+          <section
+            className="cafe-gallery-section"
+            aria-label="Stylin Makeovers bridal and beauty parlour gallery"
           >
+            <div className="gallery-heading">
+              <span className="gallery-eyebrow">
+                STYLIN MAKEOVERS • SHAHGANJ, AGRA
+              </span>
+
+              <h2 className="gallery-title">Explore Makeovers &amp; Beauty</h2>
+
+              <p className="gallery-subtitle">
+                Bridal makeup, haircuts, balayage, facials, waxing, acrylic nails &amp; spa
+              </p>
+            </div>
+
             <div
-              className="gallery-track"
-              style={{
-                transform: `translate3d(-${galleryIndex * 100}%, 0, 0)`,
+              className="gallery-slider"
+              onTouchStart={handleGalleryTouchStart}
+              onTouchEnd={handleGalleryTouchEnd}
+              onTouchCancel={() => {
+                galleryTouchStartXRef.current = 0;
               }}
             >
-              {isDemoGallery
-                ? Array.from({ length: PLACEHOLDER_COUNT }).map((_, index) => (
-                    <div
-                      className="gallery-slide"
-                      key={`gallery-placeholder-${index + 1}`}
-                    >
-                      <div className="gallery-image-frame gallery-placeholder-frame">
-                        <div className="gallery-placeholder-inner">
-                          <div className="gallery-placeholder-icon">
-                            <svg
-                              viewBox="0 0 24 24"
-                              width="26"
-                              height="26"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.7"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                              <circle cx="12" cy="13" r="4" />
-                            </svg>
+              <div
+                className="gallery-track"
+                style={{
+                  transform: `translate3d(-${galleryIndex * 100}%, 0, 0)`,
+                }}
+              >
+                {isDemoGallery
+                  ? Array.from({ length: PLACEHOLDER_COUNT }).map((_, index) => (
+                      <div
+                        className="gallery-slide"
+                        key={`gallery-placeholder-${index + 1}`}
+                      >
+                        <div className="gallery-image-frame gallery-placeholder-frame">
+                          <div className="gallery-placeholder-inner">
+                            <div className="gallery-placeholder-icon">
+                              <svg
+                                viewBox="0 0 24 24"
+                                width="26"
+                                height="26"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                <circle cx="12" cy="13" r="4" />
+                              </svg>
+                            </div>
+                            <p className="gallery-placeholder-title">
+                              Insert your photo here
+                            </p>
+                            <p className="gallery-placeholder-hint">
+                              Photo {index + 1} • add photo{index + 1}.
+                              {GALLERY_EXT} in public folder
+                            </p>
                           </div>
-                          <p className="gallery-placeholder-title">
-                            Insert your photo here
-                          </p>
-                          <p className="gallery-placeholder-hint">
-                            Photo {index + 1} • add photo{index + 1}.
-                            {GALLERY_EXT} in public folder
-                          </p>
                         </div>
                       </div>
-                    </div>
-                  ))
-                : galleryPhotos.map((src, index) => (
-                    <div
-                      className="gallery-slide"
-                      key={`gallery-photo-${index + 1}`}
-                    >
-                      <div className="gallery-image-frame">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={src}
-                          alt={`${CLIENT_CONFIG.businessName} gallery photo ${index + 1}`}
-                          className="gallery-real-img"
-                          loading={index === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                          draggable={false}
-                        />
+                    ))
+                  : galleryPhotos.map((src, index) => (
+                      <div
+                        className="gallery-slide"
+                        key={`gallery-photo-${index + 1}`}
+                      >
+                        <div className="gallery-image-frame">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={src}
+                            alt={`${CLIENT_CONFIG.businessName} gallery photo ${index + 1}`}
+                            className="gallery-real-img"
+                            loading={index === 0 ? "eager" : "lazy"}
+                            decoding="async"
+                            draggable={false}
+                          />
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+              </div>
+
+              <button
+                type="button"
+                className="gallery-arrow gallery-arrow-left"
+                onClick={handleGalleryPrevious}
+                aria-label="Previous gallery photo"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="19"
+                  height="19"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className="gallery-arrow gallery-arrow-right"
+                onClick={handleGalleryNext}
+                aria-label="Next gallery photo"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="19"
+                  height="19"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
             </div>
 
-            <button
-              type="button"
-              className="gallery-arrow gallery-arrow-left"
-              onClick={handleGalleryPrevious}
-              aria-label="Previous gallery photo"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="19"
-                height="19"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
+            <div className="gallery-bottom-controls">
+              <div className="gallery-dots" aria-label="Gallery slides">
+                {Array.from({ length: slideCount }).map((_, index) => (
+                  <button
+                    key={`gallery-dot-${index + 1}`}
+                    type="button"
+                    className={`gallery-dot ${
+                      galleryIndex === index ? "active" : ""
+                    }`}
+                    onClick={() => setGalleryIndex(index)}
+                    aria-label={`Show photo ${index + 1}`}
+                    aria-current={galleryIndex === index ? "true" : undefined}
+                  />
+                ))}
+              </div>
 
-            <button
-              type="button"
-              className="gallery-arrow gallery-arrow-right"
-              onClick={handleGalleryNext}
-              aria-label="Next gallery photo"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="19"
-                height="19"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-          </div>
-
-          <div className="gallery-bottom-controls">
-            <div className="gallery-dots" aria-label="Gallery slides">
-              {Array.from({ length: slideCount }).map((_, index) => (
-                <button
-                  key={`gallery-dot-${index + 1}`}
-                  type="button"
-                  className={`gallery-dot ${
-                    galleryIndex === index ? "active" : ""
-                  }`}
-                  onClick={() => setGalleryIndex(index)}
-                  aria-label={`Show photo ${index + 1}`}
-                  aria-current={galleryIndex === index ? "true" : undefined}
-                />
-              ))}
+              <span className="gallery-counter">
+                {String(galleryIndex + 1).padStart(2, "0")}
+                <span className="gallery-counter-divider"> / </span>
+                {String(slideCount).padStart(2, "0")}
+              </span>
             </div>
-
-            <span className="gallery-counter">
-              {String(galleryIndex + 1).padStart(2, "0")}
-              <span className="gallery-counter-divider"> / </span>
-              {String(slideCount).padStart(2, "0")}
-            </span>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Map Card */}
         <div className="embedded-map-card">
